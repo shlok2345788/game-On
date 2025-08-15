@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node deploy.js",
-    "install": "cd gameon-website && npm install"
+    "install": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('./gameon-website/node_modules')){process.chdir('gameon-website');cp.execSync('npm install',{stdio:'inherit'});}else{console.log('gameon-website dependencies already installed.')}\"",
+    "build": "cd gameon-website && npm run build",
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [],
   "author": "Shlok Lokhande",
@@ -18,5 +20,8 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.15.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
   }
 }
