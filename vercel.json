@@ -1,8 +1,8 @@
 {
-  "buildCommand": "cd gameon-website && npm install && npm run build",
-  "outputDirectory": "gameon-website/dist",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "installCommand": "npm install",
-  "framework": null,
+  "framework": "vite",
   "rewrites": [
     {
       "source": "/(.*)",
