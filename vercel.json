@@ -1,7 +1,7 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "cd gameon-website && npm install && npm run build",
   "outputDirectory": "gameon-website/dist",
-  "installCommand": "npm run install",
+  "installCommand": "npm install",
   "framework": null,
   "rewrites": [
     {

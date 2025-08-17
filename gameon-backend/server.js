@@ -10,7 +10,21 @@ require('dotenv').config();
 const app = express();
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.json());
-app.use(cors());
+
+// CORS configuration for production
+const corsOptions = {
+  origin: process.env.NODE_ENV === 'production' 
+    ? [
+        'https://gameson.vercel.app',
+        'https://gameson-git-main-shlok2345788.vercel.app',
+        'https://gameson-shlok2345788.vercel.app',
+        'https://gameon-website.vercel.app'
+      ] 
+    : ['http://localhost:3000', 'http://localhost:5173'],
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI).then(() => console.log('MongoDB connected'))
@@ -320,6 +334,11 @@ app.get('/api', (req, res) => {
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'GameOn Backend is running!' });
+});
+
+const PORT = process.env.PORT || 5001;
+app.listen(PORT, () => {
+  console.log(`🚀 GameOn Backend server is running on port ${PORT}`);
 });
 
 module.exports = app
